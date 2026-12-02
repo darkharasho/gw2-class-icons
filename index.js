@@ -101,10 +101,52 @@ const getIconPath = (name, size = DEFAULT_SIZE, options = {}) => {
     : relativePath;
 };
 
+const FONT_DIR = path.join(PACKAGE_ROOT, 'wiki', 'font');
+const FONT_FILES = Object.freeze({
+  ttf: path.join(FONT_DIR, 'gw2-classes.ttf'),
+  woff: path.join(FONT_DIR, 'gw2-classes.woff'),
+  woff2: path.join(FONT_DIR, 'gw2-classes.woff2'),
+});
+
+const codepoints = (() => {
+  const manifest = path.join(FONT_DIR, 'gw2-classes.json');
+  if (!fs.existsSync(manifest)) return Object.freeze({});
+  return Object.freeze(JSON.parse(fs.readFileSync(manifest, 'utf8')));
+})();
+
+const fontFormats = Object.freeze(Object.keys(FONT_FILES));
+
+const getFontPath = (format = 'ttf', options = {}) => {
+  if (!FONT_FILES[format]) {
+    throw new RangeError(
+      `Invalid font format "${format}". Expected one of: ${fontFormats.join(', ')}`
+    );
+  }
+  const absolute = FONT_FILES[format];
+  if (!fs.existsSync(absolute)) {
+    throw new Error(
+      `Font file "${format}" not built yet. Run \`npm run build:font\`.`
+    );
+  }
+  return options.absolute
+    ? absolute
+    : toPosixPath(path.relative(PACKAGE_ROOT, absolute));
+};
+
+const getCodepoint = (name) => {
+  const normalized = normalizeName(name);
+  if (!normalized) return null;
+  return codepoints[normalized] ?? null;
+};
+
 module.exports = {
   iconNames,
   iconSizes,
   icons,
   hasIcon,
-  getIconPath
+  getIconPath,
+  codepoints,
+  fontFormats,
+  getFontPath,
+  getCodepoint,
 };

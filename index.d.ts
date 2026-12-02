@@ -23,3 +23,24 @@ export declare function getIconPath(
   size?: IconSize,
   options?: IconPathOptions
 ): string;
+
+export type FontFormat = 'ttf' | 'woff' | 'woff2';
+
+export interface FontPathOptions {
+  absolute?: boolean;
+}
+
+/**
+ * Unicode codepoint (integer) for each icon name in the bundled font.
+ * Empty object until `npm run build:font` has been run.
+ */
+export declare const codepoints: Readonly<Record<string, number>>;
+
+export declare const fontFormats: readonly FontFormat[];
+
+export declare function getFontPath(
+  format?: FontFormat,
+  options?: FontPathOptions
+): string;
+
+export declare function getCodepoint(name: string): number | null;

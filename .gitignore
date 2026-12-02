@@ -1,4 +1,11 @@
 *.png~
 *.kra
 *.zip
+node_modules/
+graphify-out/
 release/graphify-out/
+# svgtofont build intermediates (not shipped)
+wiki/font/gw2-classes.eot
+wiki/font/gw2-classes.svg
+wiki/font/gw2-classes.symbol.svg
+wiki/font/info.json

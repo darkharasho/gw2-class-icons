@@ -16,6 +16,10 @@
     "wiki/optimized/**/*.png",
     "wiki/raw/**/*.png",
     "wiki/svg/**/*.svg",
+    "wiki/font/gw2-classes.ttf",
+    "wiki/font/gw2-classes.woff",
+    "wiki/font/gw2-classes.woff2",
+    "wiki/font/gw2-classes.json",
     "weapons/svg/**/*.svg",
     "armor/svg/**/*.svg",
     "armor/png/**/*.png",
@@ -48,6 +52,10 @@
     "resize:20px": "bash scripts/resize-20px.sh",
     "convert:srgb": "bash scripts/convert-to-srgb.sh",
     "convert:svg": "bash scripts/convert-svg-to-png.sh",
-    "build:icons": "bash scripts/convert-and-resize.sh"
+    "build:icons": "bash scripts/convert-and-resize.sh",
+    "build:font": "node scripts/build-font.js"
+  },
+  "devDependencies": {
+    "svgtofont": "^6.5.2"
   }
 }
