@@ -139,6 +139,79 @@ const getCodepoint = (name) => {
   return codepoints[normalized] ?? null;
 };
 
+const EFFECT_FORMATS = Object.freeze(['svg', 'png']);
+
+const buildEffectGroup = (group) => {
+  const svgFolder = path.join(PACKAGE_ROOT, group, 'svg');
+  const names = fs.existsSync(svgFolder)
+    ? fs
+        .readdirSync(svgFolder)
+        .filter((file) => file.endsWith('.svg'))
+        .map((file) => file.slice(0, -4))
+        .sort((a, b) => a.localeCompare(b))
+    : [];
+
+  const entries = names.reduce((result, name) => {
+    const paths = {};
+    for (const format of EFFECT_FORMATS) {
+      const relative = `${group}/${format}/${name}.${format}`;
+      if (fs.existsSync(path.join(PACKAGE_ROOT, relative))) {
+        paths[format] = relative;
+      }
+    }
+    result[name] = Object.freeze(paths);
+    return result;
+  }, {});
+
+  return { names: Object.freeze(names), entries: Object.freeze(entries) };
+};
+
+const normalizeEffectFormat = (format = 'svg') => {
+  if (!EFFECT_FORMATS.includes(format)) {
+    throw new RangeError(
+      `Invalid format "${format}". Expected one of: ${EFFECT_FORMATS.join(', ')}`
+    );
+  }
+  return format;
+};
+
+const makeEffectHelpers = (label, { entries }) => {
+  const resolve = (name) =>
+    typeof name === 'string' ? entries[name.trim().toLowerCase()] : undefined;
+
+  const has = (name, format = 'svg') =>
+    Boolean(resolve(name)?.[normalizeEffectFormat(format)]);
+
+  const getPath = (name, format = 'svg', options = {}) => {
+    const entry = resolve(name);
+    if (!entry) {
+      throw new Error(`Unknown ${label} "${name}".`);
+    }
+    const relativePath = entry[normalizeEffectFormat(format)];
+    if (!relativePath) {
+      throw new Error(`${label} "${name}" is not available as ${format}.`);
+    }
+    return options.absolute ? path.join(PACKAGE_ROOT, relativePath) : relativePath;
+  };
+
+  return { has, getPath };
+};
+
+const boonGroup = buildEffectGroup('boons');
+const conditionGroup = buildEffectGroup('conditions');
+const boonHelpers = makeEffectHelpers('boon', boonGroup);
+const conditionHelpers = makeEffectHelpers('condition', conditionGroup);
+
+const boonNames = boonGroup.names;
+const boons = boonGroup.entries;
+const hasBoon = boonHelpers.has;
+const getBoonPath = boonHelpers.getPath;
+
+const conditionNames = conditionGroup.names;
+const conditions = conditionGroup.entries;
+const hasCondition = conditionHelpers.has;
+const getConditionPath = conditionHelpers.getPath;
+
 module.exports = {
   iconNames,
   iconSizes,
@@ -149,4 +222,13 @@ module.exports = {
   fontFormats,
   getFontPath,
   getCodepoint,
+  effectFormats: EFFECT_FORMATS,
+  boonNames,
+  boons,
+  hasBoon,
+  getBoonPath,
+  conditionNames,
+  conditions,
+  hasCondition,
+  getConditionPath,
 };

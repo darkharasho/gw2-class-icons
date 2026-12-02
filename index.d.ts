@@ -44,3 +44,29 @@ export declare function getFontPath(
 ): string;
 
 export declare function getCodepoint(name: string): number | null;
+
+export type EffectFormat = 'svg' | 'png';
+
+export type BoonName =
+  | 'aegis' | 'alacrity' | 'fury' | 'might' | 'protection' | 'quickness'
+  | 'regeneration' | 'resistance' | 'resolution' | 'stability' | 'swiftness' | 'vigor';
+
+export type ConditionName =
+  | 'bleeding' | 'blind' | 'burning' | 'chilled' | 'confusion' | 'crippled' | 'fear'
+  | 'immobile' | 'poison' | 'slow' | 'taunt' | 'torment' | 'vulnerability' | 'weakness';
+
+export declare const effectFormats: readonly EffectFormat[];
+
+export declare const boonNames: readonly BoonName[];
+export declare const boons: Readonly<Record<BoonName, Readonly<Partial<Record<EffectFormat, string>>>>>;
+/** Names are case-insensitive. */
+export declare function hasBoon(name: string, format?: EffectFormat): boolean;
+/** Defaults to SVG. Names are case-insensitive. Throws for unknown names. */
+export declare function getBoonPath(name: string, format?: EffectFormat, options?: IconPathOptions): string;
+
+export declare const conditionNames: readonly ConditionName[];
+export declare const conditions: Readonly<Record<ConditionName, Readonly<Partial<Record<EffectFormat, string>>>>>;
+/** Names are case-insensitive. */
+export declare function hasCondition(name: string, format?: EffectFormat): boolean;
+/** Defaults to SVG. Names are case-insensitive. Throws for unknown names. */
+export declare function getConditionPath(name: string, format?: EffectFormat, options?: IconPathOptions): string;

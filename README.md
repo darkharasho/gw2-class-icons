@@ -34,6 +34,21 @@ const exists = hasIcon("Guardian", "svg");
 // => true
 ```
 
+Boon and condition icons come as SVG (default) and PNG. Names are case-insensitive:
+
+```js
+const { getBoonPath, getConditionPath, boonNames, conditionNames } = require("gw2-class-icons");
+
+getBoonPath("Might");
+// => "boons/svg/might.svg"
+
+getConditionPath("burning", "png", { absolute: true });
+// => "/.../node_modules/gw2-class-icons/conditions/png/burning.png"
+```
+
+- Boons: aegis, alacrity, fury, might, protection, quickness, regeneration, resistance, resolution, stability, swiftness, vigor
+- Conditions: bleeding, blind, burning, chilled, confusion, crippled, fear, immobile, poison, slow, taunt, torment, vulnerability, weakness
+
 You can also reference files directly from the package:
 
 - `gw2-class-icons/wiki/20px/Guardian.png`
@@ -42,6 +57,8 @@ You can also reference files directly from the package:
 - `gw2-class-icons/wiki/high-res/Guardian.png`
 - `gw2-class-icons/wiki/raw/Guardian.png`
 - `gw2-class-icons/wiki/svg/Guardian.svg`
+- `gw2-class-icons/boons/svg/might.svg`
+- `gw2-class-icons/conditions/png/burning.png`
 
 **Optimization notes**
 - Images are optimized to preserve visual fidelity while minimizing bytes. Formats include PNG (lossless) and optionally WebP for modern apps.

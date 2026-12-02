@@ -1,6 +1,6 @@
 {
   "name": "gw2-class-icons",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Guild Wars 2 class icons as npm assets with path helpers.",
   "private": false,
   "type": "commonjs",
@@ -24,6 +24,10 @@
     "armor/svg/**/*.svg",
     "armor/png/**/*.png",
     "trinkets/svg/**/*.svg",
+    "boons/svg/**/*.svg",
+    "boons/png/**/*.png",
+    "conditions/svg/**/*.svg",
+    "conditions/png/**/*.png",
     "README.md",
     "HOW_TO.md"
   ],
